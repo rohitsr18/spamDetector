@@ -1,15 +1,11 @@
 import pandas as pd
 import re
-import nltk
-from nltk.corpus import stopwords
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 from nltk.stem import PorterStemmer
 
-#Download stopwords (run this once)
-nltk.download('stopwords', quiet=True)
-
 def load_data(filepath):
-    """Load the SMS spam dataset"""
-    df = pd.read_csv(filepath, sep='\t', header=None, names= ['label', 'meassage'])
+    df = pd.read_csv(filepath, sep='\t', header=None, names=['label', 'message'],
+                     usecols=[0, 1], on_bad_lines='skip')
     return df
 
 def preprocess_text(text):
@@ -17,7 +13,7 @@ def preprocess_text(text):
     text = text.lower()
     text = re.sub(r'[^a-zA-Z\s]','', text)
     tokens= text.split()
-    stop_words = set(stopwords.words('english'))
+    stop_words = set(ENGLISH_STOP_WORDS)
     tokens = [w for w in tokens if w not in stop_words]
     stemmer = PorterStemmer()
     tokens= [stemmer.stem(w) for w in tokens]
