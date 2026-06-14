@@ -57,7 +57,7 @@ def compare_models():
         try:
             pipeline = joblib.load(f'../models/spam_model_{model_type}.pkl')
             y_pred= pipeline.predict(X_test)
-            report= classification_report(y_test,y_pred,output_dict=True)
+            report= classification_report(y_test,y_pred,target_names=['ham', 'spam'], output_dict=True)
             results[model_type]={
                 'accuracy': report['accuracy'],
                 'precision': report['spam']['precision'],
