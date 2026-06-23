@@ -23,7 +23,7 @@ class Prediction(BaseModel):
 
 @app.get("/")
 def root():
-    return {"meassage": "Spam Detection Service is running."}
+    return {"message": "Spam Detection Service is running."}
 
 @app.post("/predict", response_model=Prediction)
 def predict(message: Message):
